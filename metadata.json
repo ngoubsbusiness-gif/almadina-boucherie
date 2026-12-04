@@ -1,0 +1,6 @@
+{
+  "name": "Al Madina Boucherie",
+  "description": "Boucherie artisanale haut de gamme — L'excellence de la viande, le goût de l'exception.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

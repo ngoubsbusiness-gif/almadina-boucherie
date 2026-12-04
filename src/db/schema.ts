@@ -1,0 +1,93 @@
+import {
+  boolean,
+  integer,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core';
+
+export const users = pgTable('users', {
+  id: serial('id').primaryKey(),
+  uid: text('uid').notNull().unique(),
+  email: text('email').notNull(),
+  displayName: text('display_name'),
+  role: text('role').notNull().default('customer'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
+export const products = pgTable('products', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').notNull().unique(),
+  name: text('name').notNull(),
+  category: text('category').notNull(),
+  meatType: text('meat_type').notNull(),
+  description: text('description').notNull(),
+  preparationInfo: text('preparation_info').notNull(),
+  pricePerUnit: integer('price_per_unit').notNull(),
+  unitLabel: text('unit_label').notNull().default('kg'),
+  isWeighted: boolean('is_weighted').notNull().default(true),
+  minWeightKg: text('min_weight_kg').notNull().default('0.5'),
+  stepWeightKg: text('step_weight_kg').notNull().default('0.5'),
+  stock: integer('stock').notNull().default(25),
+  featured: boolean('featured').notNull().default(false),
+  popularity: integer('popularity').notNull().default(80),
+  imagesJson: text('images_json').notNull(),
+  isDemo: boolean('is_demo').notNull().default(true),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const orders = pgTable('orders', {
+  id: serial('id').primaryKey(),
+  orderNumber: text('order_number').notNull().unique(),
+  customerName: text('customer_name').notNull(),
+  customerPhone: text('customer_phone').notNull(),
+  deliveryMethod: text('delivery_method').notNull().default('livraison'),
+  address: text('address').notNull(),
+  neighborhood: text('neighborhood').notNull(),
+  city: text('city').notNull(),
+  deliverySlot: text('delivery_slot').notNull(),
+  notes: text('notes').default(''),
+  itemsJson: text('items_json').notNull(),
+  subtotal: integer('subtotal').notNull(),
+  deliveryFee: integer('delivery_fee').notNull(),
+  total: integer('total').notNull(),
+  status: text('status').notNull().default('en_attente'),
+  channel: text('channel').notNull().default('site'),
+  isReadByAdmin: boolean('is_read_by_admin').notNull().default(false),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const storeSettings = pgTable('store_settings', {
+  id: serial('id').primaryKey(),
+  key: text('key').notNull().unique().default('main'),
+  shopName: text('shop_name').notNull(),
+  tagline: text('tagline').notNull(),
+  phone: text('phone').notNull(),
+  whatsappNumber: text('whatsapp_number').notNull(),
+  email: text('email').notNull(),
+  address: text('address').notNull(),
+  city: text('city').notNull(),
+  hoursJson: text('hours_json').notNull(),
+  deliveryFee: integer('delivery_fee').notNull().default(2000),
+  freeDeliveryThreshold: integer('free_delivery_threshold').notNull().default(35000),
+  storyTitle: text('story_title').notNull(),
+  storyBody: text('story_body').notNull(),
+  storyNote: text('story_note').notNull(),
+  instagramUrl: text('instagram_url').notNull(),
+  lat: text('lat').notNull(),
+  lng: text('lng').notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+
+export const contactMessages = pgTable('contact_messages', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  phone: text('phone').notNull(),
+  email: text('email').default(''),
+  subject: text('subject').notNull(),
+  message: text('message').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
